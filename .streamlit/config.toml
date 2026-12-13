@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#B54878"
+backgroundColor = "#FFFAFC"
+secondaryBackgroundColor = "#F2F8F3"
+textColor = "#28362E"
+borderColor = "#E8DCE2"
+greenColor = "#3D7754"
+chartCategoricalColors = ["#B54878", "#3D7754", "#D77FA6", "#78A987", "#8E536F", "#4F8B69"]
+baseRadius = "0.75rem"
+buttonRadius = "0.75rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
