@@ -15,125 +15,321 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ---------- GAYA SEDERHANA: PINK & HIJAU LEMBUT, TIDAK BERLEBIHAN ----------
+# ---------- GAYA: PINK & HIJAU LEMBUT, MODERN ----------
 st.markdown(
     """
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --pink: #db2777;
+            --pink-dark: #be185d;
+            --pink-soft: #fdf2f8;
+            --pink-line: #fbcfe8;
+            --green: #059669;
+            --green-dark: #065f46;
+            --green-soft: #ecfdf5;
+            --green-line: #a7f3d0;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+        }
+
+        /* ---------- Dasar ---------- */
         .stApp {
-            background-color: #f7f9f8;
+            background:
+                radial-gradient(circle at 0% 0%, #fdf2f8 0%, transparent 38%),
+                radial-gradient(circle at 100% 0%, #ecfdf5 0%, transparent 38%),
+                #f8faf9;
+        }
+        .stApp, .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3,
+        .stApp h4, .stApp button, .stApp input, .stApp li, .stApp caption,
+        .stApp [data-testid="stCaptionContainer"] {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
         .block-container {
-            padding-top: 1.8rem;
-            padding-bottom: 3rem;
-            max-width: 1020px;
+            padding-top: 2rem;
+            padding-bottom: 3.5rem;
+            max-width: 1040px;
         }
-        .header-box {
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-top: 4px solid #db2777;
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1rem;
+        footer, #MainMenu { visibility: hidden; }
+
+        /* ---------- Hero / Header ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #ffffff 0%, #fdf2f8 55%, #ecfdf5 100%);
+            border: 1px solid var(--pink-line);
+            border-radius: 20px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 10px 30px -14px rgba(219, 39, 119, 0.30);
         }
-        .header-kicker {
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -60px; top: -60px;
+            width: 220px; height: 220px;
+            background: radial-gradient(circle, rgba(5,150,105,0.16), transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-row { display: flex; align-items: center; gap: 1.2rem; position: relative; z-index: 1; }
+        .hero-icon {
+            flex: 0 0 auto;
+            width: 62px; height: 62px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #db2777, #f472b6);
+            border-radius: 18px;
+            box-shadow: 0 8px 18px -6px rgba(219, 39, 119, 0.55);
+        }
+        .hero-kicker {
             display: inline-block;
-            background-color: #ecfdf5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            border: 1px solid var(--green-line);
             border-radius: 999px;
-            padding: 0.15rem 0.65rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 0.45rem;
-        }
-        .header-title {
-            font-size: 1.5rem;
+            padding: 0.12rem 0.7rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: #111827;
-            margin: 0 0 0.3rem 0;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.35rem;
         }
-        .header-sub {
-            font-size: 0.85rem;
+        .hero-title {
+            font-size: 1.65rem;
+            line-height: 1.25;
+            font-weight: 800;
+            color: var(--ink);
+            margin: 0 0 0.55rem 0;
+            padding: 0;
+        }
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .chip {
+            background: rgba(255,255,255,0.85);
+            border: 1px solid var(--line);
             color: #4b5563;
-            margin: 0;
+            border-radius: 999px;
+            padding: 0.18rem 0.7rem;
+            font-size: 0.76rem;
+            font-weight: 500;
         }
-        .step-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-            margin-bottom: 1rem;
+
+        /* ---------- Expander ---------- */
+        div[data-testid="stExpander"] {
+            background: #ffffff;
+            border: 1px solid var(--line) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 2px 8px -4px rgba(0,0,0,0.08);
         }
-        .step-card {
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
+        div[data-testid="stExpander"] summary { font-weight: 600; color: var(--ink); }
+
+        /* ---------- Tab ---------- */
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 0.4rem;
+            background: #ffffff;
+            padding: 0.35rem;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 8px -4px rgba(0,0,0,0.08);
+        }
+        .stTabs [data-baseweb="tab"] {
+            height: 2.5rem;
             border-radius: 10px;
-            padding: 0.6rem 0.85rem;
-            font-size: 0.84rem;
-            color: #6b7280;
-            transition: all 0.2s ease;
-        }
-        .step-card.active {
-            background-color: #fdf2f8;
-            border-color: #f472b6;
-            color: #9d174d;
+            padding: 0 1.1rem;
             font-weight: 600;
+            color: var(--muted);
+            background: transparent;
         }
-        .step-card.done {
-            background-color: #ecfdf5;
-            border-color: #6ee7b7;
-            color: #065f46;
-            font-weight: 600;
+        .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            color: var(--pink-dark) !important;
         }
-        .part-title {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #9d174d;
-            margin: 0 0 0.75rem 0;
+        .stTabs [data-baseweb="tab-highlight"],
+        .stTabs [data-baseweb="tab-border"] { display: none; }
+
+        /* ---------- Stepper ---------- */
+        .stepper {
+            display: flex;
+            align-items: flex-start;
+            margin: 1.3rem 0 1.1rem 0;
         }
-        .part-title.green {
-            color: #065f46;
+        .step { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; text-align: center; }
+        .step::after {
+            content: "";
+            position: absolute;
+            top: 19px; left: 50%;
+            width: 100%; height: 3px;
+            background: var(--line);
+            z-index: 0;
         }
+        .step:last-child::after { display: none; }
+        .step.done::after { background: linear-gradient(90deg, #34d399, #34d399); }
+        .dot {
+            position: relative; z-index: 1;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.95rem;
+            background: #ffffff;
+            color: var(--muted);
+            border: 2px solid var(--line);
+            transition: all 0.25s ease;
+        }
+        .step.active .dot {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: #ffffff;
+            box-shadow: 0 0 0 6px rgba(219, 39, 119, 0.15);
+        }
+        .step.done .dot {
+            background: var(--green);
+            border-color: var(--green);
+            color: #ffffff;
+        }
+        .step-label { margin-top: 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+        .step.active .step-label { color: var(--pink-dark); }
+        .step.done .step-label { color: var(--green-dark); }
+
+        /* ---------- Kartu (container border) ---------- */
         div[data-testid="stVerticalBlockBorderWrapper"] {
-            background-color: #ffffff !important;
-            border: 1px solid #e5e7eb !important;
-            border-radius: 12px !important;
-            padding: 0.95rem 1.15rem !important;
-            margin-bottom: 0.85rem;
-            transition: border-color 0.2s ease;
+            background: #ffffff !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 18px !important;
+            padding: 1.15rem 1.35rem !important;
+            margin-bottom: 0.9rem;
+            box-shadow: 0 6px 22px -12px rgba(17, 24, 39, 0.18);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
         div[data-testid="stVerticalBlockBorderWrapper"]:hover {
-            border-color: #f9a8d4 !important;
+            border-color: var(--pink-line) !important;
+            box-shadow: 0 10px 28px -12px rgba(219, 39, 119, 0.25);
         }
+        .part-title {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--pink-dark);
+            margin: 0 0 0.2rem 0;
+        }
+        .part-title::before {
+            content: "";
+            width: 5px; height: 1.1rem;
+            border-radius: 4px;
+            background: linear-gradient(180deg, #db2777, #f472b6);
+        }
+        .part-title.green { color: var(--green-dark); }
+        .part-title.green::before { background: linear-gradient(180deg, #059669, #34d399); }
+        .part-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.9rem 0.85rem; }
+
+        /* ---------- Input ---------- */
+        .stApp label p { font-size: 0.84rem !important; font-weight: 600 !important; color: #374151; }
+        div[data-baseweb="select"] > div,
+        div[data-baseweb="input"] {
+            border-radius: 10px !important;
+            border-color: var(--line) !important;
+            background-color: #fcfcfd !important;
+        }
+        div[data-baseweb="select"] > div:hover,
+        div[data-baseweb="input"]:hover { border-color: #f472b6 !important; }
+        div[data-baseweb="select"] > div:focus-within,
+        div[data-baseweb="input"]:focus-within {
+            border-color: var(--pink) !important;
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14) !important;
+        }
+
+        /* ---------- Tombol ---------- */
         .stButton > button {
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            transition: transform 0.15s ease, background-color 0.15s ease !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+            padding: 0.55rem 1rem !important;
+            border: 1px solid var(--line) !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
         }
-        .stButton > button:hover {
-            transform: translateY(-1px);
-        }
+        .stButton > button:hover { transform: translateY(-2px); border-color: #f472b6 !important; color: var(--pink-dark) !important; }
         .stButton > button[kind="primary"] {
-            background-color: #db2777 !important;
-            border-color: #db2777 !important;
+            background: linear-gradient(135deg, #db2777, #ec4899) !important;
+            border: none !important;
             color: #ffffff !important;
+            box-shadow: 0 8px 18px -8px rgba(219, 39, 119, 0.65);
         }
         .stButton > button[kind="primary"]:hover {
-            background-color: #be185d !important;
-            border-color: #be185d !important;
+            background: linear-gradient(135deg, #be185d, #db2777) !important;
+            color: #ffffff !important;
+            box-shadow: 0 12px 22px -8px rgba(219, 39, 119, 0.75);
         }
+
+        /* ---------- Sidebar ---------- */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+            border-right: 1px solid var(--pink-line);
+        }
+        section[data-testid="stSidebar"] h3 { color: var(--pink-dark); font-weight: 800; }
+
+        /* ---------- Metric ---------- */
+        div[data-testid="stMetric"] {
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            border: 1px solid var(--green-line);
+            border-radius: 14px;
+            padding: 0.8rem 1rem;
+        }
+        div[data-testid="stMetricValue"] { color: var(--green-dark); font-weight: 800; }
+
+        /* ---------- Hasil prediksi ---------- */
         .result-panel {
-            border-radius: 12px;
-            padding: 1.15rem 1.35rem;
-            margin-top: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+            border-radius: 20px;
+            padding: 1.4rem 1.6rem;
+            margin-top: 0.9rem;
             border: 1px solid;
+            box-shadow: 0 12px 30px -16px rgba(17, 24, 39, 0.35);
+            animation: pop 0.4s ease;
         }
-        .result-yes {
-            background-color: #fdf2f8;
-            border-color: #f9a8d4;
+        @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .result-yes { background: linear-gradient(135deg, #fdf2f8, #ffffff); border-color: var(--pink-line); }
+        .result-no  { background: linear-gradient(135deg, #ecfdf5, #ffffff); border-color: var(--green-line); }
+        .ring {
+            flex: 0 0 auto;
+            width: 132px; height: 132px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
         }
-        .result-no {
-            background-color: #ecfdf5;
-            border-color: #6ee7b7;
+        .ring-in {
+            width: 98px; height: 98px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: inset 0 0 0 1px var(--line);
+        }
+        .ring-in b { font-size: 1.55rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
+        .ring-in span { font-size: 0.68rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+        .result-body { flex: 1; min-width: 0; }
+        .result-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+        .result-title { font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1.3; margin-bottom: 0.8rem; }
+        .prob-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .prob-box {
+            flex: 1; min-width: 130px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0.55rem 0.85rem;
+        }
+        .prob-box .k { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+        .prob-box .v { font-size: 1.2rem; font-weight: 800; }
+        .note-soft {
+            margin-top: 0.7rem;
+            font-size: 0.8rem;
+            color: #92400e;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 0.45rem 0.75rem;
+        }
+        @media (max-width: 700px) {
+            .result-panel { flex-direction: column; text-align: center; }
+            .hero-row { flex-direction: column; align-items: flex-start; }
+            .step-label { font-size: 0.68rem; }
         }
     </style>
     """,
@@ -210,18 +406,27 @@ def safe_index(options, value):
 # ---------- HEADER ----------
 st.markdown(
     """
-    <div class="header-box">
-        <span class="header-kicker">OSMI Tech Survey</span>
-        <h1 class="header-title">Prediksi Kecenderungan Mencari Perawatan Kesehatan Mental</h1>
-        <p class="header-sub">
-            Pekerja industri teknologi · Syifa Nasywa Azzahra · 2455301186 · 3 TI E · Politeknik Caltex Riau
-        </p>
+    <div class="hero">
+        <div class="hero-row">
+            <div class="hero-icon">🧠</div>
+            <div>
+                <span class="hero-kicker">OSMI Tech Survey</span>
+                <h1 class="hero-title">Prediksi Kecenderungan Mencari<br>Perawatan Kesehatan Mental</h1>
+                <div class="hero-chips">
+                    <span class="chip">Pekerja industri teknologi</span>
+                    <span class="chip">Syifa Nasywa Azzahra</span>
+                    <span class="chip">2455301186</span>
+                    <span class="chip">3 TI E</span>
+                    <span class="chip">Politeknik Caltex Riau</span>
+                </div>
+            </div>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-with st.expander("Catatan: Bukan alat diagnosis", expanded=False):
+with st.expander("ℹ️ Catatan: Bukan alat diagnosis", expanded=False):
     st.write(
         "Aplikasi pembelajaran machine learning ini menggambarkan pola pada data survei. "
         "Hasilnya tidak boleh digunakan untuk menilai kondisi atau mengambil keputusan terhadap individu."
@@ -229,14 +434,14 @@ with st.expander("Catatan: Bukan alat diagnosis", expanded=False):
 
 # ---------- SIDEBAR ----------
 with st.sidebar:
-    st.subheader("Pengaturan")
+    st.subheader("⚙️ Pengaturan")
     model_name = st.radio(
         "Model yang digunakan",
         ["Logistic Regression", "Random Forest"],
         index=0,
         help="Logistic Regression adalah model terbaik pada evaluasi (F1-Score tertinggi).",
     )
-    if st.button("Reset isian", use_container_width=True):
+    if st.button("↺ Reset isian", use_container_width=True):
         st.session_state.wizard_step = 1
         st.session_state.pred_result = None
         st.rerun()
@@ -248,9 +453,9 @@ with st.sidebar:
 
 # ---------- TAB UTAMA ----------
 tab1, tab2, tab3 = st.tabs([
-    "Prediksi",
-    "Performa model",
-    "Tentang proyek",
+    "🔮 Prediksi",
+    "📊 Performa model",
+    "📘 Tentang proyek",
 ])
 
 # ==================== TAB 1: PREDIKSI ====================
@@ -258,19 +463,21 @@ with tab1:
     fi = st.session_state.form_inputs
     step = st.session_state.wizard_step
 
-    def s_cls(n):
+    def step_html(n, label):
         if step == n:
-            return "step-card active"
-        if step > n:
-            return "step-card done"
-        return "step-card"
+            cls, mark = "step active", str(n)
+        elif step > n:
+            cls, mark = "step done", "✓"
+        else:
+            cls, mark = "step", str(n)
+        return f'<div class="{cls}"><div class="dot">{mark}</div><div class="step-label">{label}</div></div>'
 
     st.markdown(
         f"""
-        <div class="step-strip">
-            <div class="{s_cls(1)}">1. Profil &amp; Riwayat</div>
-            <div class="{s_cls(2)}">2. Lingkungan &amp; Dukungan</div>
-            <div class="{s_cls(3)}">3. Keterbukaan &amp; Hasil</div>
+        <div class="stepper">
+            {step_html(1, "Profil &amp; Riwayat")}
+            {step_html(2, "Lingkungan &amp; Dukungan")}
+            {step_html(3, "Keterbukaan &amp; Hasil")}
         </div>
         """,
         unsafe_allow_html=True,
@@ -284,6 +491,7 @@ with tab1:
     if step == 1:
         with st.container(border=True):
             st.markdown('<div class="part-title">Profil Responden</div>', unsafe_allow_html=True)
+            st.markdown('<div class="part-sub">Data diri singkat sebagai titik awal.</div>', unsafe_allow_html=True)
             g_opts = ["Male", "Female", "Other"]
             cg_opts = ["United States", "United Kingdom", "Canada", "Germany", "Other"]
             wi_opts = ["Never", "Rarely", "Sometimes", "Often", "Unknown"]
@@ -298,7 +506,9 @@ with tab1:
             fi["Gender"] = c2.selectbox("Gender", g_opts, index=safe_index(g_opts, fi["Gender"]), format_func=tr)
             fi["Country_group"] = c3.selectbox("Negara", cg_opts, index=safe_index(cg_opts, fi["Country_group"]), format_func=tr)
 
-            st.markdown('<div class="part-title green" style="margin-top:1rem;">Riwayat &amp; Kondisi</div>', unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown('<div class="part-title green">Riwayat &amp; Kondisi</div>', unsafe_allow_html=True)
+            st.markdown('<div class="part-sub">Riwayat keluarga dan pengalaman di tempat kerja.</div>', unsafe_allow_html=True)
             r1, r2, r3 = st.columns(3, gap="medium")
             fi["family_history"] = r1.selectbox(
                 "Ada riwayat kesehatan mental di keluarga?",
@@ -321,13 +531,14 @@ with tab1:
             )
 
         _, next_c = st.columns([3, 1])
-        if next_c.button("Lanjut", type="primary", use_container_width=True):
+        if next_c.button("Lanjut  →", type="primary", use_container_width=True):
             st.session_state.wizard_step = 2
             st.rerun()
 
     elif step == 2:
         with st.container(border=True):
             st.markdown('<div class="part-title green">Lingkungan &amp; Dukungan Perusahaan</div>', unsafe_allow_html=True)
+            st.markdown('<div class="part-sub">Gambaran tempat kerja dan fasilitas yang tersedia.</div>', unsafe_allow_html=True)
             emp_opts = ["1-5", "6-25", "26-100", "100-500", "500-1000", "More than 1000"]
             co_opts = ["Yes", "No", "Not sure"]
             lv_opts = ["Very easy", "Somewhat easy", "Somewhat difficult", "Very difficult", "Don't know"]
@@ -350,16 +561,17 @@ with tab1:
             fi["leave"] = st.selectbox("Kemudahan cuti untuk kesehatan mental", lv_opts, index=safe_index(lv_opts, fi["leave"]), format_func=tr)
 
         back_c, _, next_c = st.columns([1, 2, 1])
-        if back_c.button("Kembali", use_container_width=True):
+        if back_c.button("←  Kembali", use_container_width=True):
             st.session_state.wizard_step = 1
             st.rerun()
-        if next_c.button("Lanjut", type="primary", use_container_width=True):
+        if next_c.button("Lanjut  →", type="primary", use_container_width=True):
             st.session_state.wizard_step = 3
             st.rerun()
 
     else:
         with st.container(border=True):
             st.markdown('<div class="part-title">Pandangan tentang Keterbukaan</div>', unsafe_allow_html=True)
+            st.markdown('<div class="part-sub">Seberapa terbuka responden membicarakan kesehatan.</div>', unsafe_allow_html=True)
             mvp_opts = ["Yes", "No", "Don't know"]
 
             o1, o2, o3 = st.columns(3, gap="medium")
@@ -380,10 +592,10 @@ with tab1:
             )
 
         back_c, _, pred_c = st.columns([1, 1.4, 1.6])
-        if back_c.button("Kembali", use_container_width=True):
+        if back_c.button("←  Kembali", use_container_width=True):
             st.session_state.wizard_step = 2
             st.rerun()
-        if pred_c.button("Prediksi", type="primary", use_container_width=True):
+        if pred_c.button("✨ Prediksi", type="primary", use_container_width=True):
             proba, contrib = pl.predict_one(bundle, model_name, dict(fi))
             st.session_state.pred_result = {
                 "proba": float(proba),
@@ -400,40 +612,53 @@ with tab1:
 
             p_cls = "result-yes" if is_yes else "result-no"
             t_col = "#9d174d" if is_yes else "#065f46"
+            ring_col = "#db2777" if is_yes else "#059669"
+            shown = proba if is_yes else 1 - proba
+            shown_lbl = "YES" if is_yes else "NO"
             kesimpulan = (
                 "Cenderung PERNAH mencari perawatan (Yes)"
                 if is_yes
                 else "Cenderung BELUM pernah mencari perawatan (No)"
             )
+            near_line = ""
+            if 0.4 <= proba <= 0.6:
+                near_line = (
+                    '<div class="note-soft">Peluangnya dekat dengan batas 50%, '
+                    "jadi hasil ini kurang pasti.</div>"
+                )
 
             st.markdown(
                 f"""
                 <div class="result-panel {p_cls}">
-                    <div style="font-size:0.75rem;font-weight:700;color:{t_col};margin-bottom:0.2rem;">
-                        HASIL PREDIKSI · {used_model.upper()}
-                    </div>
-                    <div style="font-size:1.15rem;font-weight:700;color:#111827;margin-bottom:0.75rem;">
-                        {kesimpulan}
-                    </div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
-                        <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:0.6rem 0.8rem;">
-                            <div style="font-size:0.75rem;color:#6b7280;">Peluang kelas Yes</div>
-                            <div style="font-size:1.15rem;font-weight:700;color:#be185d;">{proba * 100:.1f}%</div>
+                    <div class="ring" style="background: conic-gradient({ring_col} {shown * 100:.1f}%, #e5e7eb 0);">
+                        <div class="ring-in">
+                            <b>{shown * 100:.0f}%</b>
+                            <span>{shown_lbl}</span>
                         </div>
-                        <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:0.6rem 0.8rem;">
-                            <div style="font-size:0.75rem;color:#6b7280;">Peluang kelas No</div>
-                            <div style="font-size:1.15rem;font-weight:700;color:#065f46;">{(1 - proba) * 100:.1f}%</div>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-tag" style="color:{t_col};">HASIL PREDIKSI · {used_model.upper()}</div>
+                        <div class="result-title">{kesimpulan}</div>
+                        <div class="prob-row">
+                            <div class="prob-box">
+                                <div class="k">Peluang kelas Yes</div>
+                                <div class="v" style="color:#be185d;">{proba * 100:.1f}%</div>
+                            </div>
+                            <div class="prob-box">
+                                <div class="k">Peluang kelas No</div>
+                                <div class="v" style="color:#065f46;">{(1 - proba) * 100:.1f}%</div>
+                            </div>
                         </div>
+                        {near_line}
                     </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-            st.progress(proba)
             st.caption("Ini adalah perkiraan berdasarkan pola pada data survei, bukan diagnosis.")
 
             if contrib is not None:
-                with st.expander("Faktor yang paling memengaruhi hasil ini (Logistic Regression)"):
+                with st.expander("📈 Faktor yang paling memengaruhi hasil ini (Logistic Regression)"):
                     top = contrib.head(8).sort_values()
                     st.bar_chart(top, color="#db2777")
                     st.caption(
@@ -443,16 +668,20 @@ with tab1:
 
 # ==================== TAB 2: PERFORMA MODEL ====================
 with tab2:
+    st.write("")
     with st.container(border=True):
         st.markdown('<div class="part-title">Ringkasan Data &amp; Evaluasi Model</div>', unsafe_allow_html=True)
+        st.markdown('<div class="part-sub">Jumlah data dan perbandingan hasil tiap model.</div>', unsafe_allow_html=True)
         c1, c2, c3 = st.columns(3, gap="medium")
         c1.metric("Data latih", f"{bundle['shape']['train'][0]:,}")
         c2.metric("Data uji", f"{bundle['shape']['test'][0]:,}")
         c3.metric("Fitur", f"{bundle['shape']['train'][1]:,}")
+        st.write("")
         st.dataframe(bundle["metrics"].round(4), use_container_width=True)
 
     with st.container(border=True):
-        st.markdown('<div class="part-title green">Confusion Matrix (Baris = Aktual, Kolom = Prediksi)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="part-title green">Confusion Matrix</div>', unsafe_allow_html=True)
+        st.markdown('<div class="part-sub">Baris = aktual, kolom = prediksi.</div>', unsafe_allow_html=True)
         cols = st.columns(3, gap="medium")
         for col, (name, cm) in zip(cols, bundle["cms"].items()):
             with col:
@@ -466,7 +695,7 @@ with tab2:
                     use_container_width=True,
                 )
 
-    with st.expander("Eksperimen tanpa fitur `work_interfere` & fitur paling berpengaruh"):
+    with st.expander("🔬 Eksperimen tanpa fitur `work_interfere` & fitur paling berpengaruh"):
         cmp = pd.DataFrame({
             "Accuracy dengan WI": bundle["metrics"].loc[bundle["no_wi"].index, "Accuracy"],
             "Accuracy tanpa WI": bundle["no_wi"]["Accuracy"],
@@ -491,8 +720,10 @@ with tab2:
 
 # ==================== TAB 3: TENTANG PROYEK ====================
 with tab3:
+    st.write("")
     with st.container(border=True):
         st.markdown('<div class="part-title">Tentang Proyek</div>', unsafe_allow_html=True)
+        st.markdown('<div class="part-sub">Tujuan, data, dan alur kerja.</div>', unsafe_allow_html=True)
         st.markdown(
             """
             - **Tujuan:** Memprediksi kecenderungan pekerja industri teknologi mencari perawatan kesehatan mental (`treatment`: Yes / No).
@@ -505,6 +736,7 @@ with tab3:
 
     with st.container(border=True):
         st.markdown('<div class="part-title green">Keterbatasan</div>', unsafe_allow_html=True)
+        st.markdown('<div class="part-sub">Hal yang perlu diingat saat membaca hasil.</div>', unsafe_allow_html=True)
         st.markdown(
             """
             - Data bersifat *self-reported*, berasal dari survei OSMI (pengisian 2014 sampai awal 2016), dan responden belum tentu mewakili seluruh pekerja industri teknologi.
