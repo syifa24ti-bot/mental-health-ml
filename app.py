@@ -38,20 +38,25 @@ st.markdown(
         /* ---------- Dasar ---------- */
         .stApp {
             background:
-                radial-gradient(circle at 0% 0%, #fdf2f8 0%, transparent 38%),
-                radial-gradient(circle at 100% 0%, #ecfdf5 0%, transparent 38%),
-                #f8faf9;
+                radial-gradient(circle at 8% 0%, #ffe4f0 0%, transparent 42%),
+                radial-gradient(circle at 100% 20%, #fbcfe8 0%, transparent 40%),
+                linear-gradient(180deg, #fde7f1 0%, #fdeef5 55%, #fce4ef 100%);
+            background-attachment: fixed;
         }
+        header[data-testid="stHeader"] { background: transparent; }
         .stApp, .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3,
         .stApp h4, .stApp button, .stApp input, .stApp li, .stApp caption,
         .stApp [data-testid="stCaptionContainer"] {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
         .block-container {
-            padding-top: 2rem;
-            padding-bottom: 3.5rem;
-            max-width: 1040px;
+            padding-top: 3rem;
+            padding-bottom: 5rem;
+            max-width: 1100px;
         }
+        /* jarak antar elemen lebih lega */
+        div[data-testid="stVerticalBlock"] { gap: 1.15rem; }
+        div[data-testid="stHorizontalBlock"] { row-gap: 1.2rem; }
         footer, #MainMenu { visibility: hidden; }
 
         /* ---------- Hero / Header ---------- */
@@ -61,9 +66,9 @@ st.markdown(
             background: linear-gradient(120deg, #ffffff 0%, #fdf2f8 55%, #ecfdf5 100%);
             border: 1px solid var(--pink-line);
             border-radius: 20px;
-            padding: 1.6rem 1.8rem;
-            margin-bottom: 1.1rem;
-            box-shadow: 0 10px 30px -14px rgba(219, 39, 119, 0.30);
+            padding: 2.1rem 2.3rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 14px 36px -16px rgba(219, 39, 119, 0.40);
         }
         .hero::after {
             content: "";
@@ -73,16 +78,18 @@ st.markdown(
             background: radial-gradient(circle, rgba(5,150,105,0.16), transparent 70%);
             border-radius: 50%;
         }
-        .hero-row { display: flex; align-items: center; gap: 1.2rem; position: relative; z-index: 1; }
+        .hero-row { display: flex; align-items: center; gap: 1.6rem; position: relative; z-index: 1; }
         .hero-icon {
             flex: 0 0 auto;
-            width: 62px; height: 62px;
+            width: 78px; height: 78px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 2rem;
             background: linear-gradient(135deg, #db2777, #f472b6);
-            border-radius: 18px;
-            box-shadow: 0 8px 18px -6px rgba(219, 39, 119, 0.55);
+            border-radius: 22px;
+            box-shadow: 0 12px 24px -8px rgba(219, 39, 119, 0.6);
         }
+        .hero-icon svg { width: 40px; height: 40px; }
+        .hero-title { margin-bottom: 0.9rem !important; }
+        .hero-chips { gap: 0.55rem !important; }
         .hero-kicker {
             display: inline-block;
             background: var(--green-soft);
@@ -127,9 +134,10 @@ st.markdown(
         .stTabs [data-baseweb="tab-list"] {
             gap: 0.4rem;
             background: #ffffff;
-            padding: 0.35rem;
-            border-radius: 14px;
-            border: 1px solid var(--line);
+            padding: 0.45rem;
+            margin-bottom: 0.6rem;
+            border-radius: 16px;
+            border: 1px solid var(--pink-line);
             box-shadow: 0 2px 8px -4px rgba(0,0,0,0.08);
         }
         .stTabs [data-baseweb="tab"] {
@@ -151,7 +159,7 @@ st.markdown(
         .stepper {
             display: flex;
             align-items: flex-start;
-            margin: 1.3rem 0 1.1rem 0;
+            margin: 2rem 0 1.6rem 0;
         }
         .step { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; text-align: center; }
         .step::after {
@@ -195,9 +203,9 @@ st.markdown(
             background: #ffffff !important;
             border: 1px solid var(--line) !important;
             border-radius: 18px !important;
-            padding: 1.15rem 1.35rem !important;
-            margin-bottom: 0.9rem;
-            box-shadow: 0 6px 22px -12px rgba(17, 24, 39, 0.18);
+            padding: 1.9rem 2.1rem !important;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 10px 28px -14px rgba(190, 24, 93, 0.30);
             transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
         div[data-testid="stVerticalBlockBorderWrapper"]:hover {
@@ -219,7 +227,7 @@ st.markdown(
         }
         .part-title.green { color: var(--green-dark); }
         .part-title.green::before { background: linear-gradient(180deg, #059669, #34d399); }
-        .part-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.9rem 0.85rem; }
+        .part-sub { font-size: 0.85rem; color: var(--muted); margin: 0 0 1.2rem 0.85rem; }
 
         /* ---------- Input ---------- */
         .stApp label p { font-size: 0.84rem !important; font-weight: 600 !important; color: #374151; }
@@ -260,9 +268,10 @@ st.markdown(
 
         /* ---------- Sidebar ---------- */
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+            background: linear-gradient(180deg, #fff5fa 0%, #fbd5e8 100%);
             border-right: 1px solid var(--pink-line);
         }
+        section[data-testid="stSidebar"] > div { padding: 1.2rem 0.6rem; }
         section[data-testid="stSidebar"] h3 { color: var(--pink-dark); font-weight: 800; }
 
         /* ---------- Metric ---------- */
@@ -280,8 +289,8 @@ st.markdown(
             align-items: center;
             gap: 1.6rem;
             border-radius: 20px;
-            padding: 1.4rem 1.6rem;
-            margin-top: 0.9rem;
+            padding: 1.9rem 2.1rem;
+            margin-top: 1.4rem;
             border: 1px solid;
             box-shadow: 0 12px 30px -16px rgba(17, 24, 39, 0.35);
             animation: pop 0.4s ease;
@@ -408,7 +417,12 @@ st.markdown(
     """
     <div class="hero">
         <div class="hero-row">
-            <div class="hero-icon">🧠</div>
+            <div class="hero-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-7-4.4-9.3-9.1C1.1 8.5 3 5 6.4 5c2 0 3.6 1.1 4.4 2.6l1.2 2 1.2-2C14 6.1 15.600 5 17.600 5 21 5 22.900 8.500 21.300 11.900 19 16.600 12 21 12 21z"/>
+                    <path d="M3.500 12.500h4l1.800-3 2.600 6 1.800-3h6.800" stroke-width="1.5"/>
+                </svg>
+            </div>
             <div>
                 <span class="hero-kicker">OSMI Tech Survey</span>
                 <h1 class="hero-title">Prediksi Kecenderungan Mencari<br>Perawatan Kesehatan Mental</h1>
@@ -426,7 +440,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-with st.expander("ℹ️ Catatan: Bukan alat diagnosis", expanded=False):
+with st.expander(":material/info: Catatan: Bukan alat diagnosis", expanded=False):
     st.write(
         "Aplikasi pembelajaran machine learning ini menggambarkan pola pada data survei. "
         "Hasilnya tidak boleh digunakan untuk menilai kondisi atau mengambil keputusan terhadap individu."
@@ -434,14 +448,14 @@ with st.expander("ℹ️ Catatan: Bukan alat diagnosis", expanded=False):
 
 # ---------- SIDEBAR ----------
 with st.sidebar:
-    st.subheader("⚙️ Pengaturan")
+    st.subheader(":material/tune: Pengaturan")
     model_name = st.radio(
         "Model yang digunakan",
         ["Logistic Regression", "Random Forest"],
         index=0,
         help="Logistic Regression adalah model terbaik pada evaluasi (F1-Score tertinggi).",
     )
-    if st.button("↺ Reset isian", use_container_width=True):
+    if st.button(":material/restart_alt: Reset isian", use_container_width=True):
         st.session_state.wizard_step = 1
         st.session_state.pred_result = None
         st.rerun()
@@ -453,9 +467,9 @@ with st.sidebar:
 
 # ---------- TAB UTAMA ----------
 tab1, tab2, tab3 = st.tabs([
-    "🔮 Prediksi",
-    "📊 Performa model",
-    "📘 Tentang proyek",
+    ":material/psychology: Prediksi",
+    ":material/monitoring: Performa model",
+    ":material/menu_book: Tentang proyek",
 ])
 
 # ==================== TAB 1: PREDIKSI ====================
@@ -496,7 +510,7 @@ with tab1:
             cg_opts = ["United States", "United Kingdom", "Canada", "Germany", "Other"]
             wi_opts = ["Never", "Rarely", "Sometimes", "Often", "Unknown"]
 
-            c1, c2, c3 = st.columns(3, gap="medium")
+            c1, c2, c3 = st.columns(3, gap="large")
             fi["Age"] = c1.number_input(
                 "Usia (tahun)",
                 min_value=18,
@@ -509,7 +523,7 @@ with tab1:
         with st.container(border=True):
             st.markdown('<div class="part-title green">Riwayat &amp; Kondisi</div>', unsafe_allow_html=True)
             st.markdown('<div class="part-sub">Riwayat keluarga dan pengalaman di tempat kerja.</div>', unsafe_allow_html=True)
-            r1, r2, r3 = st.columns(3, gap="medium")
+            r1, r2, r3 = st.columns(3, gap="large")
             fi["family_history"] = r1.selectbox(
                 "Ada riwayat kesehatan mental di keluarga?",
                 yn_opts,
@@ -531,7 +545,7 @@ with tab1:
             )
 
         _, next_c = st.columns([3, 1])
-        if next_c.button("Lanjut  →", type="primary", use_container_width=True):
+        if next_c.button("Lanjut", icon=":material/arrow_forward:", type="primary", use_container_width=True):
             st.session_state.wizard_step = 2
             st.rerun()
 
@@ -543,17 +557,17 @@ with tab1:
             co_opts = ["Yes", "No", "Not sure"]
             lv_opts = ["Very easy", "Somewhat easy", "Somewhat difficult", "Very difficult", "Don't know"]
 
-            e1, e2, e3 = st.columns(3, gap="medium")
+            e1, e2, e3 = st.columns(3, gap="large")
             fi["no_employees"] = e1.selectbox("Jumlah karyawan perusahaan", emp_opts, index=safe_index(emp_opts, fi["no_employees"]), format_func=tr)
             fi["self_employed"] = e2.selectbox("Bekerja mandiri (self-employed)?", yn_opts, index=safe_index(yn_opts, fi["self_employed"]), format_func=tr)
             fi["remote_work"] = e3.selectbox("Bekerja jarak jauh (remote)?", yn_opts, index=safe_index(yn_opts, fi["remote_work"]), format_func=tr)
 
-            e4, e5, e6 = st.columns(3, gap="medium")
+            e4, e5, e6 = st.columns(3, gap="large")
             fi["tech_company"] = e4.selectbox("Perusahaan bergerak di bidang teknologi?", yn_opts, index=safe_index(yn_opts, fi["tech_company"]), format_func=tr)
             fi["benefits"] = e5.selectbox("Ada manfaat kesehatan mental?", ynd_opts, index=safe_index(ynd_opts, fi["benefits"]), format_func=tr)
             fi["care_options"] = e6.selectbox("Tahu pilihan perawatan yang tersedia?", co_opts, index=safe_index(co_opts, fi["care_options"]), format_func=tr)
 
-            e7, e8, e9 = st.columns(3, gap="medium")
+            e7, e8, e9 = st.columns(3, gap="large")
             fi["wellness_program"] = e7.selectbox("Ada program wellness?", ynd_opts, index=safe_index(ynd_opts, fi["wellness_program"]), format_func=tr)
             fi["seek_help"] = e8.selectbox("Ada informasi sumber bantuan?", ynd_opts, index=safe_index(ynd_opts, fi["seek_help"]), format_func=tr)
             fi["anonymity"] = e9.selectbox("Anonimitas terjaga saat memakai layanan?", ynd_opts, index=safe_index(ynd_opts, fi["anonymity"]), format_func=tr)
@@ -561,10 +575,10 @@ with tab1:
             fi["leave"] = st.selectbox("Kemudahan cuti untuk kesehatan mental", lv_opts, index=safe_index(lv_opts, fi["leave"]), format_func=tr)
 
         back_c, _, next_c = st.columns([1, 2, 1])
-        if back_c.button("←  Kembali", use_container_width=True):
+        if back_c.button("Kembali", icon=":material/arrow_back:", use_container_width=True):
             st.session_state.wizard_step = 1
             st.rerun()
-        if next_c.button("Lanjut  →", type="primary", use_container_width=True):
+        if next_c.button("Lanjut", icon=":material/arrow_forward:", type="primary", use_container_width=True):
             st.session_state.wizard_step = 3
             st.rerun()
 
@@ -574,12 +588,12 @@ with tab1:
             st.markdown('<div class="part-sub">Seberapa terbuka responden membicarakan kesehatan.</div>', unsafe_allow_html=True)
             mvp_opts = ["Yes", "No", "Don't know"]
 
-            o1, o2, o3 = st.columns(3, gap="medium")
+            o1, o2, o3 = st.columns(3, gap="large")
             fi["mental_health_consequence"] = o1.selectbox("Membicarakan kesehatan mental berdampak negatif?", ymn_opts, index=safe_index(ymn_opts, fi["mental_health_consequence"]), format_func=tr)
             fi["phys_health_consequence"] = o2.selectbox("Membicarakan kesehatan fisik berdampak negatif?", ymn_opts, index=safe_index(ymn_opts, fi["phys_health_consequence"]), format_func=tr)
             fi["coworkers"] = o3.selectbox("Mau membicarakan dengan rekan kerja?", ysn_opts, index=safe_index(ysn_opts, fi["coworkers"]), format_func=tr)
 
-            o4, o5, o6 = st.columns(3, gap="medium")
+            o4, o5, o6 = st.columns(3, gap="large")
             fi["supervisor"] = o4.selectbox("Mau membicarakan dengan atasan?", ysn_opts, index=safe_index(ysn_opts, fi["supervisor"]), format_func=tr)
             fi["mental_health_interview"] = o5.selectbox("Mau membahas kesehatan mental saat wawancara kerja?", ymn_opts, index=safe_index(ymn_opts, fi["mental_health_interview"]), format_func=tr)
             fi["phys_health_interview"] = o6.selectbox("Mau membahas kesehatan fisik saat wawancara kerja?", ymn_opts, index=safe_index(ymn_opts, fi["phys_health_interview"]), format_func=tr)
@@ -592,10 +606,10 @@ with tab1:
             )
 
         back_c, _, pred_c = st.columns([1, 1.4, 1.6])
-        if back_c.button("←  Kembali", use_container_width=True):
+        if back_c.button("Kembali", icon=":material/arrow_back:", use_container_width=True):
             st.session_state.wizard_step = 2
             st.rerun()
-        if pred_c.button("✨ Prediksi", type="primary", use_container_width=True):
+        if pred_c.button("Prediksi", icon=":material/auto_awesome:", type="primary", use_container_width=True):
             proba, contrib = pl.predict_one(bundle, model_name, dict(fi))
             st.session_state.pred_result = {
                 "proba": float(proba),
@@ -658,7 +672,7 @@ with tab1:
             st.caption("Ini adalah perkiraan berdasarkan pola pada data survei, bukan diagnosis.")
 
             if contrib is not None:
-                with st.expander("📈 Faktor yang paling memengaruhi hasil ini (Logistic Regression)"):
+                with st.expander(":material/insights: Faktor yang paling memengaruhi hasil ini (Logistic Regression)"):
                     top = contrib.head(8).sort_values()
                     st.bar_chart(top, color="#db2777")
                     st.caption(
@@ -672,7 +686,7 @@ with tab2:
     with st.container(border=True):
         st.markdown('<div class="part-title">Ringkasan Data &amp; Evaluasi Model</div>', unsafe_allow_html=True)
         st.markdown('<div class="part-sub">Jumlah data dan perbandingan hasil tiap model.</div>', unsafe_allow_html=True)
-        c1, c2, c3 = st.columns(3, gap="medium")
+        c1, c2, c3 = st.columns(3, gap="large")
         c1.metric("Data latih", f"{bundle['shape']['train'][0]:,}")
         c2.metric("Data uji", f"{bundle['shape']['test'][0]:,}")
         c3.metric("Fitur", f"{bundle['shape']['train'][1]:,}")
@@ -682,7 +696,7 @@ with tab2:
     with st.container(border=True):
         st.markdown('<div class="part-title green">Confusion Matrix</div>', unsafe_allow_html=True)
         st.markdown('<div class="part-sub">Baris = aktual, kolom = prediksi.</div>', unsafe_allow_html=True)
-        cols = st.columns(3, gap="medium")
+        cols = st.columns(3, gap="large")
         for col, (name, cm) in zip(cols, bundle["cms"].items()):
             with col:
                 st.caption(f"**{name}**")
@@ -695,7 +709,7 @@ with tab2:
                     use_container_width=True,
                 )
 
-    with st.expander("🔬 Eksperimen tanpa fitur `work_interfere` & fitur paling berpengaruh"):
+    with st.expander(":material/science: Eksperimen tanpa fitur `work_interfere` & fitur paling berpengaruh"):
         cmp = pd.DataFrame({
             "Accuracy dengan WI": bundle["metrics"].loc[bundle["no_wi"].index, "Accuracy"],
             "Accuracy tanpa WI": bundle["no_wi"]["Accuracy"],
@@ -709,7 +723,7 @@ with tab2:
         )
 
         st.divider()
-        a, b = st.columns(2, gap="medium")
+        a, b = st.columns(2, gap="large")
         coef = bundle["coef"]
         with a:
             st.caption("Logistic Regression · koefisien terbesar")
