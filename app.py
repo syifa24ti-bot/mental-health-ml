@@ -40,9 +40,10 @@ st.markdown(
         /* ---------- Dasar ---------- */
         .stApp {
             background:
-                radial-gradient(circle at 8% 0%, #e8f2ed 0%, transparent 42%),
-                radial-gradient(circle at 100% 20%, #f3f6ed 0%, transparent 40%),
-                linear-gradient(180deg, #f4f8f5 0%, #f7f9f6 55%, #f1f6f2 100%);
+                radial-gradient(ellipse at 8% 2%, rgba(232, 183, 199, 0.64) 0%, transparent 37%),
+                radial-gradient(ellipse at 96% 25%, rgba(188, 219, 196, 0.72) 0%, transparent 40%),
+                radial-gradient(ellipse at 66% 100%, rgba(239, 205, 217, 0.48) 0%, transparent 48%),
+                linear-gradient(135deg, #f6edf1 0%, #eef5ef 54%, #f6edf1 100%);
             background-attachment: fixed;
         }
         header[data-testid="stHeader"] { background: transparent; }
@@ -60,19 +61,31 @@ st.markdown(
         .hero {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(120deg, #ffffff 0%, #f1f7f3 68%, #eaf3ef 100%);
-            border: 1px solid var(--teal-line);
+            background:
+                radial-gradient(circle at 92% 10%, rgba(188, 219, 196, 0.75) 0%, transparent 36%),
+                linear-gradient(115deg, #fff1f6 0%, #f9edf2 48%, #eaf5ee 100%);
+            border: 1px solid #e6cbd5;
             border-radius: 24px;
             padding: 2rem 2.25rem;
             margin-bottom: 1.4rem;
-            box-shadow: 0 12px 30px -20px rgba(32, 54, 49, 0.35);
+            box-shadow: 0 14px 32px -20px rgba(184, 74, 112, 0.32), 0 12px 28px -24px rgba(52, 116, 92, 0.45);
         }
         .hero::after {
             content: "";
             position: absolute;
             right: -60px; top: -60px;
             width: 220px; height: 220px;
-            background: radial-gradient(circle, rgba(52,116,92,0.14), transparent 70%);
+            background: radial-gradient(circle, rgba(52,116,92,0.25), transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            left: 34%;
+            bottom: -115px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(232, 183, 199, 0.42), transparent 72%);
             border-radius: 50%;
         }
         .hero-row { display: flex; align-items: center; gap: 1.5rem; position: relative; z-index: 1; }
@@ -114,8 +127,8 @@ st.markdown(
         }
         .hero-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
         .chip {
-            background: rgba(255,255,255,0.85);
-            border: 1px solid var(--line);
+            background: rgba(255,255,255,0.92);
+            border: 1px solid #ead3dc;
             color: var(--ink);
             border-radius: 999px;
             padding: 0.3rem 0.8rem;
@@ -125,7 +138,7 @@ st.markdown(
 
         /* ---------- Expander ---------- */
         div[data-testid="stExpander"] {
-            background: #ffffff;
+            background: linear-gradient(120deg, #fff8fb 0%, #f2f7f3 100%);
             border: 1px solid var(--line) !important;
             border-radius: 16px !important;
             box-shadow: 0 2px 8px -4px rgba(0,0,0,0.08);
@@ -135,11 +148,11 @@ st.markdown(
         /* ---------- Tab ---------- */
         .stTabs [data-baseweb="tab-list"] {
             gap: 0.5rem;
-            background: #ffffff;
+            background: linear-gradient(120deg, #fff7fa 0%, #f1f7f2 100%);
             padding: 0.5rem;
             margin-bottom: 0.8rem;
             border-radius: 18px;
-            border: 1px solid var(--teal-line);
+            border: 1px solid #e6cbd5;
             box-shadow: 0 2px 8px -4px rgba(0,0,0,0.08);
         }
         .stTabs [data-baseweb="tab"] {
@@ -160,12 +173,12 @@ st.markdown(
 
         /* ---------- Kartu (container border) ---------- */
         div[data-testid="stVerticalBlockBorderWrapper"] {
-            background: #ffffff !important;
-            border: 1px solid var(--line) !important;
+            background: linear-gradient(135deg, #fff8fb 0%, #f1f7f2 100%) !important;
+            border: 1px solid #e5d4dc !important;
             border-radius: 20px !important;
             padding: 1.5rem 1.7rem !important;
             margin-bottom: 1rem;
-            box-shadow: 0 8px 24px -18px rgba(32, 54, 49, 0.38);
+            box-shadow: 0 10px 24px -18px rgba(184, 74, 112, 0.3), 0 8px 20px -18px rgba(52, 116, 92, 0.4);
         }
         .section-note {
             color: var(--muted);
@@ -182,7 +195,7 @@ st.markdown(
             min-height: 3.1rem;
             border-radius: 13px !important;
             border-color: var(--line) !important;
-            background-color: #fbfdfb !important;
+            background-color: #fffafd !important;
         }
         div[data-baseweb="select"] > div:hover,
         div[data-baseweb="input"]:hover { border-color: #d686a0 !important; }
@@ -215,7 +228,7 @@ st.markdown(
 
         /* ---------- Sidebar ---------- */
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #edf5f0 0%, #e5efe9 100%);
+            background: linear-gradient(160deg, #f8edf2 0%, #eff6f0 68%, #e9f2eb 100%);
             border-right: 1px solid var(--teal-line);
         }
         section[data-testid="stSidebar"] > div { padding: 1.2rem 0.6rem; }
@@ -223,7 +236,7 @@ st.markdown(
 
         /* ---------- Metric ---------- */
         div[data-testid="stMetric"] {
-            background: linear-gradient(135deg, #ffffff, #f2f7f3);
+            background: linear-gradient(135deg, #fff5f8 0%, #edf6ef 100%);
             border: 1px solid var(--green-line);
             border-radius: 16px;
             padding: 1rem 1.1rem;
