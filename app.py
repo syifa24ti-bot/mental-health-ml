@@ -24,6 +24,10 @@ st.markdown(
             --teal-dark: #145b56;
             --teal-soft: #eaf3ef;
             --teal-line: #c8ddd3;
+            --pink: #b84a70;
+            --pink-dark: #9e3f63;
+            --pink-soft: #fbecf1;
+            --pink-line: #e9c0cf;
             --green: #34745c;
             --green-dark: #285d49;
             --green-soft: #edf5ef;
@@ -76,7 +80,7 @@ st.markdown(
             flex: 0 0 auto;
             width: 76px; height: 76px;
             display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #176b65, #478b73);
+            background: linear-gradient(135deg, #a84266, #b84a70);
             border-radius: 24px;
             box-shadow: 0 10px 22px -10px rgba(23, 107, 101, 0.65);
         }
@@ -148,8 +152,8 @@ st.markdown(
             background: transparent;
         }
         .stTabs [aria-selected="true"] {
-            background: var(--teal-soft);
-            color: var(--teal-dark) !important;
+            background: var(--pink-soft);
+            color: var(--pink-dark) !important;
         }
         .stTabs [data-baseweb="tab-highlight"],
         .stTabs [data-baseweb="tab-border"] { display: none; }
@@ -181,11 +185,11 @@ st.markdown(
             background-color: #fbfdfb !important;
         }
         div[data-baseweb="select"] > div:hover,
-        div[data-baseweb="input"]:hover { border-color: #75a997 !important; }
+        div[data-baseweb="input"]:hover { border-color: #d686a0 !important; }
         div[data-baseweb="select"] > div:focus-within,
         div[data-baseweb="input"]:focus-within {
-            border-color: var(--teal) !important;
-            box-shadow: 0 0 0 3px rgba(23, 107, 101, 0.18) !important;
+            border-color: var(--pink) !important;
+            box-shadow: 0 0 0 3px rgba(184, 74, 112, 0.18) !important;
         }
 
         /* ---------- Tombol ---------- */
@@ -197,15 +201,15 @@ st.markdown(
             font-size: 1rem !important;
             border: 1px solid var(--line) !important;
         }
-        .stButton > button:hover { border-color: #75a997 !important; color: var(--teal-dark) !important; }
+        .stButton > button:hover { border-color: var(--pink-line) !important; color: var(--pink-dark) !important; }
         .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, #176b65, #287c70) !important;
+            background: linear-gradient(135deg, #b84a70, #a84266) !important;
             border: none !important;
             color: #ffffff !important;
-            box-shadow: 0 8px 18px -10px rgba(23, 107, 101, 0.65);
+            box-shadow: 0 8px 18px -10px rgba(184, 74, 112, 0.55);
         }
         .stButton > button[kind="primary"]:hover {
-            background: linear-gradient(135deg, #145b56, #176b65) !important;
+            background: linear-gradient(135deg, #a84266, #963957) !important;
             color: #ffffff !important;
         }
 
